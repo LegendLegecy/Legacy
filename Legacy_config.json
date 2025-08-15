@@ -1,0 +1,22 @@
+{
+  "api_key": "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",
+  "reserved_api_key": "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",
+
+  "Name": "Legacy",
+
+  "vs-code": "C:\\Users\\zeesh\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Visual Studio Code\\Visual Studio Code.lnk",
+  "excel": "C:\\Program Files\\Microsoft Office\\Office15\\EXCEL.EXE",
+  "outlook": "C:\\Program Files\\Microsoft Office\\Office15\\OUTLOOK.EXE",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "legacy-folder": "D:\\Programming\\Projects\\Legacy",
+  "programming-folder": "D:\\Programming",
+  "games-folder": "D:\\Games",
+  "github-folder": "C:\\Users\\zeesh\\AppData\\Local\\Programs\\Microsoft VS Code\\resources\\app\\extensions\\github",
+  "project-folder": "D:\\Games\\Mafia 3\\edit\\behaviors\\frank\\project",
+  "global-traders-folder": "D:\\Global Traders",
+  "learning-folder": "D:\\Programming\\Learning",
+  "download-folder": "D:\\Program Files\\TxGameAssistant\\AppMarket\\AppMarket\\Res\\Download",
+  "downloads-folder": "C:\\ProgramData\\Microsoft\\Windows\\DeviceMetadataCache\\dmrccache\\downloads",
+  "templates-folder": "D:\\Git Hub\\Learning-Django\\mysite\\templates",
+  "upwork-project-folder": "D:\\Programming\\Alpha Buisness\\Completed\\Upwork Project"
+}

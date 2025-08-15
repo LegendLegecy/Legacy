@@ -1,0 +1,216 @@
+/* HEADER.HTML */
+body {
+    background-color: transparent;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #111a29, #2d4056);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+
+
+
+
+    /* Scrollbar Styles */
+    ::-webkit-scrollbar {
+        width: 8px; /* Thin scrollbar width */
+        height: 8px; /* Horizontal scrollbar height */
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(0deg, rgb(47, 0, 255), #ff0000); /* Dark gradient for the scrollbar thumb */
+        border-radius: 50px; /* Fully rounded scrollbar thumb */
+        border: none; /* No border for cleaner appearance */
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(0deg,  #ff0000, rgb(47, 0, 255)); /* Slightly lighter on hover */
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: linear-gradient(0deg, #ff00ff, #3498DB); /* Transparent background */
+    }
+    
+
+
+
+
+
+main{
+    padding: 5%;   
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0px 4px 30px rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .logo {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(180deg, rgba(0, 255, 238, 0.845), #ff00ff);
+    box-shadow: #ffffff;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header nav a {
+    color: rgba(255, 255, 255, 0.608);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.header nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(200, 73, 255), #3498DB);
+    transition: width 0.5s ease;
+}
+
+.header nav a:hover::after {
+    width: 100%;
+}
+
+.header nav a:hover {
+    color: #ffffff;
+    transition: all 1s ease;
+    transform: scale(1.5);
+    
+}
+
+.cta-button {
+    padding: 12px 25px;
+    background: linear-gradient(90deg, rgb(200, 73, 255), #3498DB);
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cta-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgb(200, 73, 255), 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .header nav {
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+    }
+}
+
+
+
+
+
+
+/* FOOTER.HTML */
+.footer {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0px -4px 15px rgba(0, 0, 0, 0);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    bottom: 0px;
+    left: 2.5%;
+    width: 90%;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer a:hover {
+    transform: scale(1.1);
+    color: rgb(200, 73, 255);
+    transform: scale(1.1);
+}
+
+.contact-form {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    padding: 10px 30px;
+    border-radius: 8px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 80%;
+    padding: 12px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: transparent;
+    color: #fff;
+    font-size: 16px;
+}
+
+.contact-form input[type="submit"] {
+    background-color: rgb(200, 73, 255);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form input[type="submit"]:hover {
+    background-color: #3498DB;
+}
+
+.footer .love {
+    margin-top: 10px;
+    font-style: italic;
+}
+
+
+
+/* MATHS */
+.images{
+    border-radius: 2%;
+    height: auto;
+    width: 10px;
+}

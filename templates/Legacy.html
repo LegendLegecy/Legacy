@@ -1,0 +1,366 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="icon" href="{% static 'brain.png' %}" >
+
+    <title>Legacy | Virtual Assistant</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; /* Ensures that the content fits within the screen */
+        }
+
+        /* Background settings for the GIF */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("{% static 'Cyber.gif' %}") no-repeat center center fixed;
+            background-size: cover; /* Ensures the GIF covers the entire screen */
+            z-index: -10; /* Keeps the background behind other content */
+        }
+
+        /* Assistant Container */
+        .assistant-container {
+            padding: 10px;
+            border-radius: 25px;
+            left: 25%;
+            width: 50%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid white;
+            box-shadow: 0px 0px 50px rgba(255, 255, 255, 0.5);
+            background-image :url("{% static 'Logic.gif' %}") ;
+        }
+
+        /* Heading Styling */
+        .assistant-container h1 {
+            font-size: 3em;
+            color: rgb(255, 255, 255);
+            margin-bottom: 20px;
+            text-shadow: 100px 100px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Assistant Chat Box Styling */
+        .assistant-chat {
+            background: rgba(255, 255, 255, 0.778);
+            color: black;
+            padding: 20px;  
+            margin-left: 65px ;
+            width: 25%;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            display: inline-block;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Start Assistance Button */
+        .assistant-btn {
+            background: #2575fc;
+            color: rgb(255, 255, 255);
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease ;
+            border: none;
+            box-shadow: 0px 10px 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .assistant-btn:hover {
+            background: #6a11cb;
+        }
+
+        .assistant-btn i {
+            margin-left: 10px;
+        }
+
+        /* Microphone Button Styling */
+        .mic-container {
+            position: absolute;
+            bottom: 122px;
+            left: 52.2%;
+            transform: translateX(-50%);
+        }
+
+        .mic-btn {
+            background-color:#8900f96f;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 35px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0px 0px 20px rgb(123, 0, 255);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mic-btn:hover {
+            background-color: #2100f975;
+            box-shadow: 0 0 20px rgba(17, 0, 255, 0.8);
+            transform: scale(1.0);
+        }
+
+        .Circuit {
+            position: absolute;
+            bottom: 5%;
+            right: 40%;
+            height: 35%;
+        }
+
+        .Name {
+            border-radius: 10px;
+            position: absolute;
+            width: 150px;
+            bottom: 35.5%;
+            left: 46.7%;
+        }
+
+        /* Date and Time Display */
+        .date-time {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.2em;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+    .headers {
+    font-size: 45px;
+    font-weight: 700;
+    background: linear-gradient(0deg, rgb(255, 0, 0), rgb(255,255,0));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+.headings {
+            border: 2px solid black;
+            position: absolute;
+            top: 80%;
+            right: 0px;
+            background-color: rgba(43, 43, 43, 0.886);
+            color: rgb(255, 251, 0);
+            height: 400px;
+            width: 400px;
+            border-radius: 8%;
+            padding: 20px;
+            transition: top 0.5s ease-in-out;
+        }
+
+        .arrow-btn {
+            position: absolute;
+            top: 5px;
+            right: 0%;
+            transform: translateX(-50%);
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .arrow-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .arrow-icon {
+            width: 30px;
+            height: 30px;
+            fill: rgb(255, 255, 255);
+        }
+
+
+
+</style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <img style="position: relative; top: 5px; height: 30px;" src="{% static 'brain.png'%}" alt="">
+            Legacy
+        </div>
+        
+  <nav>
+    <a href="/">Home</a>
+    <a href="{% url 'math' %}">Maths</a>
+    <a href="{% url 'commands' %}">Commands</a>
+    <a href="https://legendslegecy.pythonanywhere.com/">About Us</a>
+  </nav>
+        <a href="/Legacy" class="cta-button" style="text-decoration: none;">Launch</a>
+    </header>
+    
+    <img class="Circuit" src="{% static 'Circuit.gif' %}" alt="">
+    <img class="Name" src="{% static 'Name.png' %}" alt="">
+    <!-- Background GIF -->
+    <div class="background"></div>
+
+    <br><br>
+
+    <!-- Assistant Content -->
+    <div class="assistant-container">
+        <h1 class="headers">Meet Your Virtual Assistant</h1>
+        <div style="margin-right: 10%;" class="assistant-chat" id="chatBox">
+            <div style="display: inline; " id="dateDisplay">Loading . . . </div>
+        </div>
+
+        <div style="margin-right: 10%;" class="assistant-chat" id="chatBox">
+            <div style="display: inline; " id="timeDisplay">Loading . . . </div>
+        </div>
+        
+        </div>
+    </div>
+
+    <div class="mic-container">
+        <button class="mic-btn" id="micBtn">
+            🎤
+        </button>
+    </div>
+
+    <center class="headings" id="box">
+        <big>Command Given:</big>   
+        <div class="query" style="margin-top: 10px; color: rgba(240, 248, 255, 0.767);"></div>
+        <button class="arrow-btn" id="arrowBtn" onclick="toggleSlide()">
+            <svg class="arrow-icon" id="arrowIcon" viewBox="0 0 24 24">
+                <path d="M12 16l-6-6h12z"/>
+            </svg>
+        </button>
+    </center>
+    
+
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    
+    
+    
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const micBtn = document.getElementById('micBtn');
+        
+        // Function to display current date and time
+        function updateDateTime() {
+            const now = new Date();
+    
+            // Format the date
+            const day = now.getDate();
+            const month = now.toLocaleString('en-US', { month: 'long' });
+            const year = now.getFullYear();
+            const formattedDate = `${day} ${month}, ${year}`;
+    
+            // Format the time with AM/PM
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12; // Convert to 12-hour format and handle midnight (0 -> 12)
+            const formattedTime = `${hours}:${minutes} ${ampm}`;
+    
+            // Update the date and time displays
+            document.getElementById('dateDisplay').textContent = formattedDate;
+            document.getElementById('timeDisplay').textContent = formattedTime;
+        }
+    
+        // Update the date and time every second
+        setInterval(updateDateTime, 1000);
+    
+        // Initial update
+        updateDateTime();
+    // Handle microphone button click for speech recognition
+micBtn.addEventListener('click', () => {
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+
+    recognition.onresult = (event) => {
+        const voiceMessage = event.results[0][0].transcript;
+
+        // Display the message inside the div with class "query"
+        const queryDiv = document.querySelector('.query');
+        if (queryDiv) {
+            queryDiv.innerHTML = `${voiceMessage}`;
+        }
+
+        // Send the voice message to the backend
+        fetch('/process-query/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': getCSRFToken(), // Ensure CSRF protection
+            },
+            body: `query=${encodeURIComponent(voiceMessage)}`,
+        })
+        .then(response => response.json())
+        .then(data => {
+            const response = data.response || 'Error in processing query';
+            if (queryDiv) {
+                queryDiv.innerHTML += `<p><strong>Assistant:</strong> ${response}</p>`;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    };
+
+    recognition.start();
+});
+
+    
+        // Function to get CSRF token
+        function getCSRFToken() {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                const [name, value] = cookie.trim().split('=');
+                if (name === 'csrftoken') {
+                    return value;
+                }
+            }
+            return '';
+        }
+    
+        // Set CSRF token in cookies
+        document.cookie = `csrftoken=${'{{ csrf_token }}'}; path=/`;
+
+
+        let isDown = true;
+
+function toggleSlide() {
+    let box = document.getElementById('box');
+    let arrowIcon = document.getElementById('arrowIcon');
+
+    if (isDown) {
+        box.style.top = "calc(100% - 50px)"; // Moves it down
+        arrowIcon.innerHTML = '<path d="M12 8l6 6H6z"/>'; // Up arrow
+    } else {
+        box.style.top = "80%"; // Moves it back up
+        arrowIcon.innerHTML = '<path d="M12 16l-6-6h12z"/>'; // Down arrow
+    }
+
+    isDown = !isDown;
+}
+
+    </script>
+    
+
+
+
+
+
+</body>
+</html>

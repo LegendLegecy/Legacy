@@ -1,0 +1,283 @@
+{% extends 'basic.html' %}
+{% load static %}
+
+{% block title %}
+<title>Commands | Virtual Machine</title>
+{% endblock %}
+
+{% block style %}
+<style>
+    .headers {
+    font-size: 45px;
+    font-weight: 700;
+    background: linear-gradient(180deg, rgb(255, 0, 0), rgb(204, 255, 0));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+    .headerss {
+    font-size: 40px;
+    font-weight: 700;
+    background: linear-gradient(90deg, rgb(38, 0, 255), rgb(255, 0, 98));
+    font-size: 70px;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.container {
+    display: flex;
+    width: 90%; /* Decrease width */
+    margin: 20px auto; /* Center the container with margin */
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.left-section {
+    flex: 1;
+    background-color: transparent;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right-section {
+    flex: 1;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.left-section .text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.right-section img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+h2 {
+    margin: 0; /* Remove extra margin */
+    font-size: 30px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.text {
+    font-size: 16px;
+    line-height: 1.4; /* Slightly tighter line spacing */
+    margin-bottom: 0px; /* Reduce space between heading and paragraph */
+}
+
+.link {
+    text-align: center;
+    margin-top: 0px; /* Optional: Space between paragraph and link */
+}
+
+.divs {
+    color: white;
+    text-decoration: none;
+}
+
+
+        
+</style>
+
+{% endblock %}
+
+{% block body %}
+
+
+<center>
+    <h1 class="headers">Guidance Commands</h1>
+</center>
+<hr>
+
+<!-- Existing Sections -->
+
+<div class="container">
+    <div class="left-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H1.png' %}" alt="Image 1">
+    </div>
+    <div class="right-section">
+        <div class="text">
+            <h2>ACCORDING TO WIKIPEDIA</h2>
+            <p>Need information? My connection with Wikipedia allows you to search for articles on a wide range of topics. Whether you're looking to learn something new, gather information for a project, or simply satisfy your curiosity, I can retrieve reliable, up-to-date content from the world’s largest online encyclopedia in an instant.</p>
+        </div>
+    </div>
+</div>
+
+<!-- New Sections from Sample Data -->
+
+<div class="container">
+    <div class="left-section">
+        <div class="text">
+            <h2>UPDATE</h2>
+            <p>Stay in the loop with the latest global updates. Whether it's breaking news, sports events, or global affairs, I can fetch news stories, trending topics, and updates from across the world. Receive updates directly on your device and stay ahead of current events with the most accurate and timely information available.</p>
+        </div>
+    </div>
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H2.png' %}" alt="Image 6">
+    </div>
+    
+</div>
+
+<div class="container">
+    <div class="left-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H3.png' %}" alt="Image 7">
+    </div>
+    <div class="right-section">
+        <div class="text">
+            <h2>FIND FOLDER_NAME FOLDER</h2>
+            <p>Searching for a specific folder on your PC can be time-consuming, but with my help, you can quickly locate any folder by name. Simply tell me the folder name, and I will find its location, helping you stay organized and save valuable time when managing your files.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="left-section">
+        <div class="text">
+            <h2>OPEN FOLDER_NAME FOLDER</h2>
+            <p>Need to access a folder on your computer? With just a simple command, I can open the specific folder you're looking for, no need to navigate through directories. I streamline file management, allowing you to get things done faster with fewer clicks.</p>
+        </div>
+    </div>
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H4.png' %}" alt="Image 8">
+    </div>
+</div>
+
+<div class="container">
+    <div class="left-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H5.png' %}" alt="Image 9">
+    </div>
+    <div class="right-section">
+        <div class="text">
+            <h2>OPEN WEBSITE_NAME WEBSITE</h2>
+            <p>Launching websites has never been easier. Just tell me the name of the website you want to visit, and I will open it for you. Whether you need to check the news, visit a blog, or browse a shopping site, I'll handle it for you in an instant.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="left-section">
+        <div class="text">
+            <h2>SHUTDOWN</h2>
+            <p>When it's time to shut down your system, you can rely on me to safely power off your computer. I ensure that all processes are properly terminated, preventing any data loss while making sure your computer shuts down smoothly and without error.</p>
+        </div>
+    </div>
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H6.png' %}" alt="Image 10">
+    </div>
+</div>
+
+<div class="container">
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H7.png' %}" alt="Image 11">
+    </div>
+    <div class="left-section">
+        <div class="text">
+            <h2>SLEEP PC</h2>
+            <p>When you need to save energy or take a break, I can help put your PC to sleep. By initiating this command, your system enters a low-power state while preserving your session, ensuring that you can pick up right where you left off when you're ready.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="left-section">
+        <div class="text">
+            <h2>RESTART</h2>
+            <p>Having performance issues or applying system updates? Let me restart your PC for you. I will safely reboot your system, ensuring that all processes are refreshed and your system is optimized for better performance.</p>
+        </div>
+    </div>
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H8.png' %}" alt="Image 12">
+    </div>
+</div>
+
+<div class="container">
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H9.png' %}" alt="Image 13">
+    </div>
+    <div class="left-section">
+        <div class="text">
+            <h2>OPEN CAMERA</h2>
+            <p>This feature enables the assistant to quickly activate your PC's camera, allowing you to capture photos, record videos, or make video calls with ease. It offers instant access to your camera for immediate use.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="left-section">
+        <div class="text">
+            <h2>OPEN GOOGLE</h2>
+            <p>This feature enables the assistant to quickly activate your PC's camera, allowing you to capture photos, record videos, or make video calls with ease. It offers instant access to your camera for immediate use.</p>
+        </div>
+    </div>
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H10.png' %}" alt="Image 14">
+    </div>
+</div>
+
+<div class="container">
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H11.png' %}" alt="Image 15">
+    </div>
+    <div class="left-section">
+        <div class="text">
+            <h2>SCREENSHOT</h2>
+            <p>With this option, you can capture a screenshot of your screen at any time. It’s perfect for saving important information or sharing specific content instantly with minimal effort.</p>
+        </div>
+    </div>
+</div>
+<!-- 
+<div class="container">
+    <div class="left-section">
+        <div class="text">
+            <h2>WHERE ARE WE</h2>
+            <p>This feature uses GPS to determine your current location, providing real-time details of your position. It’s useful for navigation, location tracking, or simply finding out where you are.</p>
+        </div>
+    </div>
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H12.png' %}" alt="Image 16">
+    </div>
+</div> -->
+
+<div class="container">
+    <div class="left-section">
+        <div class="text">
+            <h2>MUSIC</h2>
+            <p> The assistant can open YouTube and play music, providing a convenient way to enjoy your favorite songs or music videos. It helps enhance your entertainment experience by making it easy to play music with voice commands.
+            </p>
+        </div>
+    </div>
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H15.png' %}" alt="Image 19">
+    </div>
+</div>
+
+<div class="container">
+    <div class="right-section">
+        <img style="width: 100%; height: 300px; border-radius: 25px;" src="{% static 'H13.png' %}" alt="Image 17">
+    </div>
+    <div class="left-section">
+        <div class="text">
+            <h2>WAIT</h2>
+            <p> The assistant can pause its activities for a set amount of time and then resume its tasks. This gives users control over when the assistant should take a break or wait before continuing its operations.</p>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,213 @@
+{% extends 'basic.html' %}
+{% load static %}
+{% block title %}
+<title>Arithmetic & Geometric Series | Maths | Virtual Machine</title>
+{% endblock %}
+{% block style %}
+<style>
+  .container {
+    width: 60%;
+    margin: 20px auto;
+    border-radius: 15px;
+    padding: 20px;
+    background-color: transparent;
+    box-shadow: 0 20px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 0px;
+  }
+
+  .input-section input[type="number"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    outline: none;
+  }
+
+  .input-section button {
+    padding: 10px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .input-section button:hover {
+    background-color: #0056b3;
+  }
+
+  .result-section {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: transparent;
+    border: 1px solid #d4ffd4;
+    border-radius: 5px;
+  }
+
+  .result-section h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .result-section p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  label {
+    font-weight: bold;
+  }
+
+  /* Styling the radio buttons and checkboxes */
+  input[type="radio"], input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #007bff;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  input[type="radio"]:checked::before, input[type="checkbox"]:checked::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: 0px;
+    left: 4px;
+    background-color: #ffff00;
+    border-radius: 50%;
+  }
+
+  input[type="radio"]:hover, input[type="checkbox"]:hover {
+    background-color: #f0f0f0;
+    border-color: red;
+  }
+
+  input[type="radio"]:checked, input[type="checkbox"]:checked {
+    border-color: #ffff00;
+  }
+
+  /* Add spacing between radio buttons */
+  .input-section input[type="radio"], .input-section input[type="checkbox"] {
+    margin-right: 10px;
+  }
+
+  .form-group label {
+    margin-right: 10px;
+  }
+</style>
+{% endblock %}
+{% block body %}
+<div class="container">
+    <center><h1>Math Operation Theater</h1></center>
+    <hr><br>
+  
+  <form method="POST">
+    {% csrf_token %}
+    <div class="input-section">
+      <div class="form-group">
+        <!-- Choose Series Type -->
+        <div>
+          <label for="series_type">Choose Series Type:</label><br>
+          <input type="radio" id="arithmetic" name="series_type" value="arithmetic" required onclick="toggleFields()">
+          <label for="arithmetic">Arithmetic</label><br>
+          <input type="radio" id="geometric" name="series_type" value="geometric" required onclick="toggleFields()">
+          <label for="geometric">Geometric</label><br><br>
+        </div>
+
+        <!-- Choose Formula Type -->
+        <div>
+          <label for="formula_type">Choose Formula Type:</label><br>
+          <input type="radio" id="nth_term" name="formula_type" value="nth_term" required>
+          <label for="nth_term">Nth Term</label><br>
+          <input type="radio" id="sum" name="formula_type" value="sum" required>
+          <label for="sum">Sum of n Terms</label><br><br>
+        </div>
+      </div>
+
+      <!-- First Term and Number of Terms -->
+      <label for="a1">First term a1:</label>
+      <input type="number" id="a1" name="a1" required><br>
+
+      <label for="n">Number of terms n:</label>
+      <input type="number" id="n" name="n" required><br>
+
+      <!-- Common Difference/Ratio -->
+      <div id="d-field" style="display:none;">
+        <label for="d">Common difference d :</label>
+        <input type="number" id="d" name="d" ><br>
+      </div>
+
+      <div id="r-field" style="display:none;">
+        <label for="r">Common ratio r :</label>
+        <input type="number" id="r" name="r" ><br>
+      </div>
+
+      <button type="submit">Calculate</button>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="result-section">
+    <h3>Results</h3>
+    <p>For the selected series:</p>
+    {% if result.an %}
+      <p>Nth term (an) = {{ result.an }}</p>
+    {% endif %}
+    {% if result.Sn %}
+      <p>Sum of first n terms (Sn) = {{ result.Sn }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if error %}
+  <div class="result-section" style="color: red;">
+    <h3>Error:</h3>
+    <p>{{ error }}</p>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  function toggleFields() {
+    const arithmeticSelected = document.getElementById('arithmetic').checked;
+    const geometricSelected = document.getElementById('geometric').checked;
+    
+    const dField = document.getElementById('d-field');
+    const rField = document.getElementById('r-field');
+    
+    if (arithmeticSelected) {
+      dField.style.display = 'block';
+      rField.style.display = 'none';
+    } else if (geometricSelected) {
+      rField.style.display = 'block';
+      dField.style.display = 'none';
+    }
+  }
+</script>
+{% endblock %}

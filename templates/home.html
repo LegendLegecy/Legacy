@@ -1,0 +1,433 @@
+{% extends 'basic.html' %} {% load static %} {% block title %}
+<title>Legacy | Virtual Machine</title>
+{% endblock %} {% block head_extra %}
+<style>
+  .typewriter-container {
+    text-align: center;
+    position: relative;
+    margin-top: 50px;
+  }
+
+  .typewriter {
+    font-size: 3rem; /* Normal size for the introduction text */
+    font-family: "Courier New", Courier, monospace;
+    color: #333;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid #333; /* Cursor effect */
+    padding: 10px; /* Optional: for better spacing around text */
+  }
+
+  .presentation-container {
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  .presentation-container p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .virtual-assistant-image {
+    display: block;
+    margin: 20px auto;
+    width: 150px;
+    height: auto;
+  }
+</style>
+{% endblock %} {% block style %}
+<style>
+  .headers {
+    font-size: 45px;
+    font-weight: 700;
+    background: linear-gradient(0deg, rgb(38, 0, 255), rgb(255, 0, 98));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .headerss {
+    font-size: 40px;
+    font-weight: 700;
+    background: linear-gradient(90deg, rgb(38, 0, 255), rgb(255, 0, 98));
+    font-size: 70px;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .container {
+    display: flex;
+    width: 90%; /* Decrease width */
+    margin: 20px auto; /* Center the container with margin */
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  .left-section {
+    flex: 1;
+    background-color: transparent;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .right-section {
+    flex: 1;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .left-section .text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .right-section img {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  h2 {
+    margin: 0; /* Remove extra margin */
+    font-size: 30px;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 1.4; /* Slightly tighter line spacing */
+    margin-bottom: 0px; /* Reduce space between heading and paragraph */
+  }
+
+  .link {
+    text-align: center;
+    margin-top: 0px; /* Optional: Space between paragraph and link */
+  }
+
+  .divs {
+    color: white;
+    text-decoration: none;
+  }
+
+  .speak-button {
+    position: absolute;
+    top: 100px;
+    right: 10px;
+    background-color: transparent;
+    color: white;
+    border: none;
+    border-radius: 15%;
+    width: 100px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  .speak-button:hover {
+    color: black;
+    background-color: #ffffff;
+  }
+</style>
+
+{% endblock %} {% block body %}
+
+<!-- <button class="speak-button" id="speak-button">
+    Introduce
+</button> -->
+<h1 id="playAudio1" style="text-align: center; font-size: 60px">
+  <div id="playAudio1" class="typewriter-container">
+    <span id="typewriter-text" class="typewriter"></span>
+    <span id="dynamic-text" class="headerss"></span>
+    <img
+      src="{% static 'middle_brain.png' %}"
+      alt="Virtual Assistant Image"
+      class="virtual-assistant-image"
+    />
+  </div>
+</h1>
+
+<!-- Audio elements -->
+<audio id="audio1">
+  <source src="{% static 'welcome.mp3' %}" type="audio/mp3" />
+  Your browser does not support the audio element.
+</audio>
+
+<div class="presentation-container">
+  <center>
+    <p style="font-size: larger; padding-left: 20%; padding-right: 20%">
+      Hello! I am your Virtual Assistant, created to help streamline your daily
+      tasks and improve productivity. With advanced machine learning algorithms,
+      I assist with everything from opening folders to answering queries. My
+      goal is to make your work easier by offering personalized support,
+      learning from each interaction to provide more efficient solutions as I
+      evolve. I am continuously working to better understand your needs and
+      adapt to your preferences. Together, we can work smarter, not harder, and
+      make your life more organized.
+    </p>
+  </center>
+</div>
+<br />
+<hr />
+<br />
+
+<center>
+  <h1 id="playAudio2" class="headers">Key Features</h1>
+</center>
+
+<!-- Audio elements -->
+<audio id="audio2">
+  <source src="{% static 'features.mp3' %}" type="audio/mp3" />
+  Your browser does not support the audio element.
+</audio>
+
+<!-- New Features Section -->
+
+<div class="container">
+  <div class="left-section">
+    <div class="text">
+      <h2>MATHEMATICS MODEL</h2>
+      <p>
+        Solve complex mathematical problems with ease. From algebra to calculus,
+        I can compute accurate solutions, plot graphs, and even explain steps,
+        making me a perfect companion for students, professionals, and
+        enthusiasts alike.
+      </p>
+    </div>
+  </div>
+  <div class="right-section">
+    <img
+      style="width: 100%; height: 300px; border-radius: 25px"
+      src="{% static 'mathmodel.png' %}"
+      alt="Mathematics Model"
+    />
+  </div>
+</div>
+
+<div class="container">
+  <div class="left-section">
+    <img
+      style="width: 100%; height: 300px; border-radius: 25px"
+      src="{% static 'userfriendly.png' %}"
+      alt="User Friendly"
+    />
+  </div>
+  <div class="right-section">
+    <div class="text">
+      <h2>USER FRIENDLY</h2>
+      <p>
+        Designed with simplicity in mind, I ensure an intuitive and hassle-free
+        experience. My user interface and features are crafted to be accessible
+        and easy to navigate for users of all skill levels.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="left-section">
+    <div class="text">
+      <h2>FAST RESPONSE</h2>
+      <p>
+        Experience lightning-fast responses and actions. From answering queries
+        to executing commands, I prioritize speed without compromising accuracy,
+        so you never have to wait.
+      </p>
+    </div>
+  </div>
+  <div class="right-section">
+    <img
+      style="width: 100%; height: 300px; border-radius: 25px"
+      src="{% static 'fastresponse.png' %}"
+      alt="Fast Reply/Action"
+    />
+  </div>
+</div>
+
+<div class="container">
+  <div class="left-section">
+    <img
+      style="width: 100%; height: 300px; border-radius: 25px"
+      src="{% static 'auditory.png' %}"
+      alt="Auditory Communication"
+    />
+  </div>
+  <div class="right-section">
+    <div class="text">
+      <h2>AUDITORY COMMUNICATION</h2>
+      <p>
+        Interact with me seamlessly using both voice and text. I can listen to
+        your commands and respond audibly, making communication more natural and
+        efficient. Whether you prefer speaking or typing, I'm here to assist you
+        in the most convenient way.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="left-section">
+    <div class="text">
+      <h2>EFFICIENT</h2>
+      <p>
+        Save time and effort with my highly optimized processes. Whether you're
+        managing files, searching for information, or performing complex tasks,
+        I ensure everything is done with precision and minimal resource usage.
+      </p>
+    </div>
+  </div>
+  <div class="right-section">
+    <img
+      style="width: 100%; height: 300px; border-radius: 25px"
+      src="{% static 'efficient.png' %}"
+      alt="Efficient"
+    />
+  </div>
+</div>
+
+<div class="container">
+  <div class="left-section">
+    <img
+      style="width: 100%; height: 300px; border-radius: 25px"
+      src="{% static 'cooperative.png' %}"
+      alt="Cooperative"
+    />
+  </div>
+  <div class="right-section">
+    <div class="text">
+      <h2>COOPERATIVE</h2>
+      <p>
+        Work alongside me as a dependable assistant. I adapt to your preferences
+        and collaborate effectively to accomplish tasks, ensuring a smooth and
+        productive experience tailored to your needs.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  //  // Function to speak text with a female voice
+  //  function speakText(text) {
+  //             // Check if the browser supports speech synthesis
+  //             if ('speechSynthesis' in window) {
+  //                 const utterance = new SpeechSynthesisUtterance(text);
+  //                 const voices = window.speechSynthesis.getVoices();
+
+  //                 // Set the language and pitch
+  //                 utterance.lang = 'en-US';
+  //                 utterance.pitch = 1.2; // Adjust pitch if desired
+  //                 utterance.rate = 1;    // Adjust rate of speech if needed
+
+  //                 // Speak the text
+  //                 window.speechSynthesis.speak(utterance);
+  //             } else {
+  //                 alert('Speech synthesis is not supported in this browser.');
+  //             }
+  //         }
+
+  //         // Add an event listener for the heading click
+  //         document.getElementById('heading').addEventListener('click', function() {
+  //             const text = "Hello! I am your Virtual Assistant, created to help streamline your daily tasks and improve productivity. With advanced machine learning algorithms, I assist with everything from opening folders to answering queries. My goal is to make your work easier.";
+  //             speakText(text);  // Trigger the speech when clicked
+  //         });
+
+  const staticText = "Welcome! From ";
+  const dynamicTexts = [
+    { text: "Legacy", color: "rgb(255, 153, 190)" }, // Legacy in rgb(200, 73, 255)
+    { text: "Virtual Assistant", color: "rgb(153, 226, 255)" }, // Virtual Assistant in #3498DB
+  ];
+  const typingDelay = 100;
+  const erasingDelay = 50;
+  const newTextDelay = 1000; // Delay before erasing
+
+  const typewriterTextElement = document.getElementById("typewriter-text");
+  const dynamicTextElement = document.getElementById("dynamic-text");
+
+  let charIndex = 0;
+  let currentTextIndex = 0;
+  let isErasing = false;
+
+  // Function to type "Welcome! From"
+  function typeStaticText(callback) {
+    if (charIndex < staticText.length) {
+      typewriterTextElement.innerHTML += staticText[charIndex];
+      charIndex++;
+      setTimeout(() => typeStaticText(callback), typingDelay);
+    } else if (callback) {
+      callback();
+    }
+  }
+
+  // Function to type and erase dynamic text
+  function typeAndEraseDynamicText() {
+    const currentDynamicText = dynamicTexts[currentTextIndex];
+    const fullContent = currentDynamicText.text;
+
+    // Apply the color dynamically
+    dynamicTextElement.style.color = currentDynamicText.color;
+
+    if (!isErasing) {
+      // Typing logic
+      if (charIndex < fullContent.length) {
+        dynamicTextElement.textContent += fullContent[charIndex];
+        charIndex++;
+        setTimeout(typeAndEraseDynamicText, typingDelay);
+      } else {
+        // Start erasing after a delay
+        isErasing = true;
+        setTimeout(typeAndEraseDynamicText, newTextDelay);
+      }
+    } else {
+      // Erasing logic
+      if (charIndex > 0) {
+        dynamicTextElement.textContent = fullContent.substring(
+          0,
+          charIndex - 1
+        );
+        charIndex--;
+        setTimeout(typeAndEraseDynamicText, erasingDelay);
+      } else {
+        // Switch to the next word and start typing again
+        isErasing = false;
+        currentTextIndex = (currentTextIndex + 1) % dynamicTexts.length; // Alternate between texts
+        setTimeout(typeAndEraseDynamicText, typingDelay);
+      }
+    }
+  }
+
+  // Start the typing animation when the document is ready
+  document.addEventListener("DOMContentLoaded", () => {
+    typeStaticText(() => {
+      charIndex = 0; // Reset charIndex for dynamic typing
+      typeAndEraseDynamicText();
+    });
+  });
+
+  // Attach click event listeners to play different audios
+  document.getElementById("playAudio1").addEventListener("click", function () {
+    const audio1 = document.getElementById("audio1");
+    audio1.play(); // Play the first audio
+  });
+
+  document.getElementById("playAudio2").addEventListener("click", function () {
+    const audio2 = document.getElementById("audio2");
+    audio2.play(); // Play the second audio
+  });
+</script>
+
+{% endblock %}

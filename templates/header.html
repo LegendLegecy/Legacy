@@ -1,0 +1,18 @@
+{% load static %}
+<header class="header">
+  <div class="logo">
+    <img
+      style="position: relative; top: 5px; height: 30px"
+      src="{% static 'small_brain.png'%}"
+      alt=""
+    />
+    Legacy
+  </div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="{% url 'math' %}">Maths</a>
+    <a href="{% url 'commands' %}">Commands</a>
+    <a href="https://legendslegecy.pythonanywhere.com/">About Us</a>
+  </nav>
+  <a href="/Legacy" class="cta-button" style="text-decoration: none">Launch</a>
+</header>

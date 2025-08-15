@@ -1,0 +1,108 @@
+{% extends 'basic.html' %} {% load static %} {% block title %}
+<title>Complex Numbers | Maths | Virtual Machine</title>
+{% endblock %} {% block style %}
+<style>
+  .container {
+    width: 60%;
+    margin: 20px auto;
+    border-radius: 15px;
+    padding: 20px;
+    background-color: transparent;
+    box-shadow: 0 20px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .input-section input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    outline: none;
+  }
+
+  .input-section button {
+    padding: 10px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .input-section button:hover {
+    background-color: #0056b3;
+  }
+
+  .result-section {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: transparent;
+    border: 1px solid #d4ffd4;
+    border-radius: 5px;
+  }
+
+  .result-section h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .result-section p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+</style>
+{% endblock %} {% block body %}
+<div class="container">
+  <center><h1>Math Operation Theater</h1></center>
+    <hr><br>
+
+  <form method="POST" action="{% url 'complex-numbers' %}">
+    {% csrf_token %}
+    <div class="input-section">
+      <label for="n">Enter your input:</label>
+      <input
+        id="A"
+        type="text"
+        name="A"
+        placeholder="Enter the value of A."
+        required
+      />
+      <input
+        id="B"
+        type="text"
+        name="B"
+        placeholder="Enter the value of B."
+        required
+      />
+      <input
+        id="operation"
+        type="text"
+        name="operation"
+        placeholder="E.g: + , - , * , /  Any One"
+        required
+      />
+      <button type="submit">Submit</button>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="result-section">
+    <h3>Result</h3>
+    <p>{{ result }}</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

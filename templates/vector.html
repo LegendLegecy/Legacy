@@ -1,0 +1,147 @@
+{% extends 'basic.html' %}
+
+{% block title %}
+  <title>Vector | Maths | Virtual Machine</title>
+{% endblock %}
+
+{% block style %}
+  <style>
+    .container {
+      width: 60%;
+      margin: 20px auto;
+      border-radius: 15px;
+      padding: 20px;
+      background-color: transparent;
+      box-shadow: 0 20px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .input-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .input-section label {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .input-section input {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      outline: none;
+      margin-bottom: 4px;
+    }
+
+    .input-section button {
+      padding: 12px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .input-section button:hover {
+      background-color: #0056b3;
+    }
+
+    .result-section {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: transparent;
+      border: 1px solid #d4ffd4;
+      border-radius: 5px;
+    }
+
+    .result-section h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .result-section p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    #vectors-container {
+      /* margin-top: 20px; */
+      margin: 25px;
+    }
+
+    .vector-inputs {
+      margin-bottom: 15px;
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+  <center><h1>Math Operation Theater</h1></center>
+    <hr><br>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="input-section">
+      <label for="num_vectors">Number of Vectors:</label>
+      <input type="number" id="num_vectors" name="num_vectors" min="1" required>
+      <button type="button" onclick="generateInputs()">Generate</button>
+
+      <div id="vectors-container"></div>
+
+      <label for="operation">Operation :</label>
+      <input type="text" id="operation" name="operation" placeholder="e.g. A+B, 2*A, |A|" required>
+      
+      <button type="submit">Calculate</button>
+    </div>
+  </form>
+
+  {% if response_data %}
+    {% if response_data.error %}
+      <p style="color: red;">Error: {{ response_data.error }}</p>
+    {% else %}
+      <div class="result-section">
+        <h3>Results:</h3>
+        <big>
+            <pre><strong style="color: greenyellow;">Vectors:</strong> {{ response_data.vectors }}</pre>
+        <pre><strong style="color: greenyellow;">Unit Vectors:</strong> {{ response_data.unit_vectors }}</pre>
+        <pre><strong style="color: greenyellow;">Operation:</strong> {{ response_data.operation }}</pre>
+        <pre><strong style="color: greenyellow;">Result:</strong> {{ response_data.result }}</pre>
+        </big>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+<script>
+  function generateInputs() {
+    const numVectors = document.getElementById("num_vectors").value;
+    const container = document.getElementById("vectors-container");
+    container.innerHTML = "";
+
+    for (let i = 0; i < numVectors; i++) {
+      container.innerHTML += `
+        <div class="vector-inputs">
+          <h4>Vector ${String.fromCharCode(65 + i)}</h4>
+          <label>i:  <input type="number" step="any" name="vector_${i}_i" required></label>
+          <label>j:  <input type="number" step="any" name="vector_${i}_j" required></label>
+          <label>k:  <input type="number" step="any" name="vector_${i}_k" required></label>
+        </div>
+      `;
+    }
+  }
+</script>
+
+{% endblock %}
